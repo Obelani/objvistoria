@@ -64,6 +64,14 @@ a{text-decoration:none;color:inherit}
 .video-host{position:absolute;inset:0;z-index:1;overflow:hidden}
 .video-host iframe,.video-host video{width:100%;height:100%;border:none;object-fit:cover}
 @media(max-width:640px){.phone-video-grid{grid-template-columns:1fr;gap:18px}.phone-card{width:min(240px,85vw)}.video-host iframe{pointer-events:none}.video-host.tynk-host iframe{pointer-events:auto}}
+
+.modelos-mais-titulo{margin-top:36px;margin-bottom:18px}
+.modelos-carousel{overflow:hidden;width:100%;margin:0 auto}
+.modelos-carousel-track{display:flex;gap:12px;will-change:transform;transition:transform .6s ease}
+.modelos-carousel-track.is-resetting{transition:none}
+.modelos-carousel-slide{flex:0 0 180px;aspect-ratio:9/16;box-sizing:border-box}
+@media(min-width:641px){.modelos-carousel-slide{flex:0 0 240px}.modelos-carousel-track{gap:16px}.modelos-mais-titulo{margin-top:48px;margin-bottom:22px}}
+.modelos-carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 .tap-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:5;cursor:pointer;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .15s}.tap-center:hover{transform:translate(-50%,-50%) scale(1.08)}.tap-center::after{content:'';border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .arv-intro{background:var(--cor-primaria-clara);border:1px solid var(--cor-primaria-media);border-radius:10px;padding:20px 24px;text-align:center}
 .arv-intro p{font-size:clamp(13px,2vw,15px);color:var(--preto);line-height:1.7}
@@ -228,6 +236,25 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
     <div class="phone-card"><div class="phone-frame"><div class="phone-notch"></div><div class="video-host tynk-host"><iframe src="https://play.tynk.ai/p/f7618768-be76-456d-b084-97d26f038b6f" style="width: 100%; aspect-ratio: 9/16; border: 0; display: block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div></div>
     <div class="phone-card"><div class="phone-frame"><div class="phone-notch"></div><div class="video-host tynk-host"><iframe src="https://play.tynk.ai/p/7b475b78-cd79-43bd-94b6-fe2ffee3eff4" style="width: 100%; aspect-ratio: 9/16; border: 0; display: block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div></div>
     </div></section>
+    <h2 class="secao-titulo modelos-mais-titulo">No nosso pacote tem <span class="destaque">muito mais modelos</span></h2>
+    <div class="modelos-carousel" id="modelos-carousel" aria-label="Mais modelos do pacote">
+      <div class="modelos-carousel-track">
+      <div class="modelos-carousel-slide"><img src="modelo1.webp" alt="Modelo de objeto falante para vistoria" width="360" height="643" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo2.webp" alt="Modelo de objeto falante para vistoria" width="360" height="651" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo3.webp" alt="Modelo de objeto falante para vistoria" width="360" height="648" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo4.webp" alt="Modelo de objeto falante para vistoria" width="360" height="657" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo5.webp" alt="Modelo de objeto falante para vistoria" width="360" height="630" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo6.webp" alt="Modelo de objeto falante para vistoria" width="360" height="636" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo7.webp" alt="Modelo de objeto falante para vistoria" width="360" height="652" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo1.webp" alt="Modelo de objeto falante para vistoria" width="360" height="643" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo2.webp" alt="Modelo de objeto falante para vistoria" width="360" height="651" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo3.webp" alt="Modelo de objeto falante para vistoria" width="360" height="648" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo4.webp" alt="Modelo de objeto falante para vistoria" width="360" height="657" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo5.webp" alt="Modelo de objeto falante para vistoria" width="360" height="630" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo6.webp" alt="Modelo de objeto falante para vistoria" width="360" height="636" loading="lazy"></div>
+      <div class="modelos-carousel-slide"><img src="modelo7.webp" alt="Modelo de objeto falante para vistoria" width="360" height="652" loading="lazy"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -388,6 +415,57 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
 
 <script>
 function ativarVideo(el){const frame=el.closest('.phone-frame');const media=frame.querySelector('video,iframe');if(media.tagName==='VIDEO'){media.muted=false;media.play();}else{media.style.pointerEvents='auto';}el.style.display='none';}
+
+(function(){
+  var root=document.getElementById('modelos-carousel');
+  if(!root) return;
+  var track=root.querySelector('.modelos-carousel-track');
+  var TOTAL=7;
+  var index=0, timer=null, moving=false, paused=false, wrapTimer=null;
+  function unit(){
+    var slide=track.querySelector('.modelos-carousel-slide');
+    if(!slide) return 0;
+    var styles=getComputedStyle(track);
+    var gap=parseFloat(styles.columnGap||styles.gap)||0;
+    return slide.getBoundingClientRect().width+gap;
+  }
+  function setX(i,instant){
+    index=i;
+    if(instant) track.classList.add('is-resetting');
+    track.style.transform='translate3d('+(-index*unit())+'px,0,0)';
+    if(instant){ void track.offsetWidth; track.classList.remove('is-resetting'); }
+  }
+  function finishMove(){
+    moving=false;
+    if(index>=TOTAL) setX(index-TOTAL,true);
+  }
+  track.addEventListener('transitionend',function(e){
+    if(e.target!==track||e.propertyName!=='transform') return;
+    if(wrapTimer){clearTimeout(wrapTimer);wrapTimer=null;}
+    finishMove();
+  });
+  function next(){
+    if(paused||moving) return;
+    moving=true;
+    setX(index+1,false);
+    if(wrapTimer) clearTimeout(wrapTimer);
+    wrapTimer=setTimeout(finishMove,700);
+  }
+  function start(){ stop(); timer=setInterval(next,2500); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  root.addEventListener('mouseenter',function(){paused=true;stop();});
+  root.addEventListener('mouseleave',function(){paused=false;start();});
+  root.addEventListener('touchstart',function(){paused=true;stop();},{passive:true});
+  root.addEventListener('touchend',function(){paused=false;start();},{passive:true});
+  root.addEventListener('touchcancel',function(){paused=false;start();},{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){paused=true;stop();} else {paused=false;start();}
+  });
+  window.addEventListener('resize',function(){setX(index,true);});
+  setX(0,true);
+  start();
+})();
+
 function toggleFaq(btn){const item=btn.closest('.faq-item');const aberto=item.classList.contains('aberto');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('aberto'));if(!aberto)item.classList.add('aberto');}
 window.onload=()=>{document.querySelectorAll("a").forEach(link=>{if(link.href&&link.href.includes("kirvano")){let params=document.location.search.replace("?","");link.href=link.href+(link.href.indexOf("?")>0?"&":"?")+params;}});};
 </script>

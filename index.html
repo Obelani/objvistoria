@@ -67,11 +67,12 @@ a{text-decoration:none;color:inherit}
 
 .modelos-mais-titulo{margin-top:36px;margin-bottom:18px}
 .modelos-carousel{overflow:hidden;width:100%;margin:0 auto;touch-action:pan-y}
-.modelos-carousel-track{display:flex;gap:12px;will-change:transform;transition:transform .6s ease}
-.modelos-carousel-track.is-resetting{transition:none}
+.modelos-carousel-track{display:flex;gap:12px;will-change:transform;animation:modelos-marquee var(--modelos-duration,11.69s) linear infinite}
 .modelos-carousel-slide{flex:0 0 180px;aspect-ratio:9/16;box-sizing:border-box}
 @media(min-width:641px){.modelos-carousel-slide{flex:0 0 240px}.modelos-carousel-track{gap:16px}.modelos-mais-titulo{margin-top:48px;margin-bottom:22px}}
 .modelos-carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+@keyframes modelos-marquee{from{transform:translateX(0)}to{transform:translateX(var(--modelos-shift,-50%))}}
+@media(prefers-reduced-motion:reduce){.modelos-carousel-track{animation:modelos-marquee var(--modelos-duration,11.69s) linear infinite!important}}
 .tap-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:5;cursor:pointer;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .15s}.tap-center:hover{transform:translate(-50%,-50%) scale(1.08)}.tap-center::after{content:'';border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .arv-intro{background:var(--cor-primaria-clara);border:1px solid var(--cor-primaria-media);border-radius:10px;padding:20px 24px;text-align:center}
 .arv-intro p{font-size:clamp(13px,2vw,15px);color:var(--preto);line-height:1.7}
@@ -422,65 +423,33 @@ function ativarVideo(el){const frame=el.closest('.phone-frame');const media=fram
     if(!root) return;
     var track=root.querySelector('.modelos-carousel-track');
     if(!track) return;
-    var TOTAL=7;
-    var index=0, timer=null, touching=false, resumeTimer=null, wrapTimer=null;
-    function unit(){
-      var slide=track.querySelector('.modelos-carousel-slide');
-      if(!slide) return 0;
-      var gap=parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap)||0;
-      return slide.getBoundingClientRect().width+gap;
+    var SPEED=115;
+    var lastHalf=0, resizeTimer=null;
+    function measure(){
+      var slides=track.querySelectorAll('.modelos-carousel-slide');
+      if(slides.length<8) return 0;
+      return slides[7].getBoundingClientRect().left-slides[0].getBoundingClientRect().left;
     }
-    function setX(i,instant){
-      var u=unit();
-      if(!u) return;
-      index=i;
-      if(instant) track.style.transition='none';
-      else track.style.transition='transform 0.6s ease';
-      track.style.transform='translateX('+(-index*u)+'px)';
-      if(instant){
-        void track.offsetWidth;
-        track.style.transition='transform 0.6s ease';
-      }
+    function apply(force){
+      var half=measure();
+      if(half<=0) return;
+      if(!force && Math.abs(half-lastHalf)<0.5) return;
+      lastHalf=half;
+      var dur=half/SPEED;
+      track.style.setProperty('--modelos-shift','-'+half+'px');
+      track.style.setProperty('--modelos-duration',dur+'s');
+      track.style.animation='none';
+      void track.offsetWidth;
+      track.style.animation='modelos-marquee '+dur+'s linear infinite';
     }
-    function wrapIfNeeded(){
-      if(index>=TOTAL) setX(index-TOTAL,true);
-    }
-    track.addEventListener('transitionend',function(e){
-      if(e.target!==track) return;
-      if(wrapTimer){clearTimeout(wrapTimer);wrapTimer=null;}
-      wrapIfNeeded();
+    apply(true);
+    window.addEventListener('resize',function(){
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(function(){ apply(false); },150);
     });
-    function next(){
-      if(touching) return;
-      var u=unit();
-      if(!u) return;
-      setX(index+1,false);
-      if(wrapTimer) clearTimeout(wrapTimer);
-      wrapTimer=setTimeout(wrapIfNeeded,800);
-    }
-    function start(){
-      stop();
-      timer=setInterval(next,2000);
-    }
-    function stop(){
-      if(timer){clearInterval(timer);timer=null;}
-    }
-    function scheduleResume(){
-      touching=false;
-      if(resumeTimer) clearTimeout(resumeTimer);
-      resumeTimer=setTimeout(function(){ resumeTimer=null; start(); },3000);
-    }
-    root.addEventListener('touchstart',function(){
-      touching=true;
-      stop();
-      if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}
-    },{passive:true});
-    root.addEventListener('touchend',scheduleResume,{passive:true});
-    root.addEventListener('touchcancel',scheduleResume,{passive:true});
-    window.addEventListener('resize',function(){ setX(index,true); });
-    track.style.transition='transform 0.6s ease';
-    setX(0,true);
-    start();
+    track.querySelectorAll('img').forEach(function(img){
+      if(!img.complete) img.addEventListener('load',function(){ apply(false); });
+    });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initModelosCarousel);
   else initModelosCarousel();

@@ -86,6 +86,17 @@ a{text-decoration:none;color:inherit}
 @media(max-width:540px){.bonus-grid{grid-template-columns:1fr;gap:16px}}
 .bonus-grid img{border-radius:10px;border:1px solid var(--borda);width:100%;transition:transform 0.2s,box-shadow 0.2s}
 .bonus-grid img:hover{transform:scale(1.03);box-shadow:0 4px 16px rgba(0,0,0,0.16)}
+
+.bonus-exclusivos{color:#2563EB}
+.bonus-grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:540px){.bonus-grid-cards{grid-template-columns:1fr;gap:16px}}
+.bonus-card-html{background:#fff;border:3px solid #fff;border-radius:16px;box-shadow:0 8px 28px rgba(17,24,39,0.08);padding:24px 16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:relative;overflow:hidden;min-height:100%;box-sizing:border-box}
+.bonus-card-html::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--cor-primaria)}
+.bonus-card-html .num{width:36px;height:36px;border-radius:50%;background:var(--cor-primaria);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
+.bonus-card-html h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;line-height:1.3;color:var(--preto);margin:0;flex:1}
+.bonus-card-html .precos{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.bonus-card-html .de{font-size:15px;font-weight:600;color:var(--cinza-texto);text-decoration:line-through;text-decoration-thickness:2px}
+.bonus-card-html .gratis{display:inline-block;background:var(--cor-brilho);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;letter-spacing:0.6px;padding:5px 12px;border-radius:999px}
 .depo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:40px}
 @media(max-width:640px){.depo-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;padding-bottom:12px;margin-bottom:32px;grid-template-columns:unset}.depo-grid img{flex:0 0 75vw;width:75vw;scroll-snap-align:center;border-radius:10px}}
 .depo-grid img{border-radius:10px;border:1px solid var(--borda);width:100%}
@@ -137,7 +148,7 @@ a{text-decoration:none;color:inherit}
 footer{border-top:1px solid var(--borda);padding:24px 20px;text-align:center;color:var(--cinza-texto);font-size:13px;background:var(--cinza-fundo)}
 footer a{color:var(--cor-primaria);text-decoration:underline}
 .text-center{text-align:center}.mt-32{margin-top:32px}.mt-24{margin-top:24px}
-@media(max-width:640px){.secao{padding:48px 16px}.hero{padding:44px 16px 32px}.como-funciona-img{max-width:100%;border-radius:8px}.bonus-grid{grid-template-columns:1fr;gap:16px}.bonus-grid img{width:100%}}
+@media(max-width:640px){.secao{padding:48px 16px}.hero{padding:44px 16px 32px}.como-funciona-img{max-width:100%;border-radius:8px}.bonus-grid{grid-template-columns:1fr;gap:16px}.bonus-grid img{width:100%}.bonus-grid-cards{grid-template-columns:1fr;gap:16px}}
 
 
 .objecoes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
@@ -269,69 +280,42 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
   </div>
 </section>
 
-<section class="secao bg-branco">
+<section class="secao bg-cinza">
   <div class="container">
-    <h2 class="secao-titulo">Além dos vídeos, você recebe <span class="destaque">7 bônus</span> para divulgar, atender e organizar seu negócio</h2>
-    <p class="secao-sub">Toque em cada bônus para conhecer o material.</p>
-    <div class="bonus-lista">
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_1.webp" alt="1. Calculadora de Preços e Lucro" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 1</span>Calculadora de Preços e Lucro</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Uma planilha simples para informar materiais, despesas, tempo de trabalho e valor da hora. Ela mostra o custo total, um preço sugerido conforme a margem escolhida e o lucro estimado no valor que você pretende cobrar.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_2.webp" alt="2. Controle de Clientes e Retornos" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 2</span>Controle de Clientes e Retornos</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Registre quem entrou em contato, o serviço de interesse e a situação de cada conversa. A planilha ajuda você a acompanhar propostas enviadas e destaca os clientes que precisam de retorno.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_3.webp" alt="3. Gerador de Orçamentos" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 3</span>Gerador de Orçamentos</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Receba um guia em PDF com um passo a passo para criar e enviar orçamentos. O guia dá acesso a um gerador online gratuito e externo; o PDF gerado pela ferramenta pode conter marca d’água.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_4.webp" alt="4. Método Post que Atrai Clientes" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 4</span>Método Post que Atrai Clientes</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Orientações para publicar os conteúdos com mais intenção: apresentar seu serviço, chamar a atenção do público certo e convidar a pessoa a entrar em contato.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_5.webp" alt="5. Fórmula Instagram que Vende" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 5</span>Fórmula Instagram que Vende</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Um material para organizar a apresentação do seu perfil e pensar em publicações que ajudem o visitante a entender o que você oferece.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_6.webp" alt="6. Protocolo de Atendimento" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 6</span>Protocolo de Atendimento</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Um roteiro simples para conduzir a conversa desde a primeira mensagem: entender o que o cliente procura, apresentar a solução e combinar o próximo passo.</p></div>
-      </div>
-      <div class="bonus-item-novo">
-        <div class="bonus-item-cabecalho" onclick="toggleBonusNovo(this)">
-          <img src="bonus_novo_7.webp" alt="7. Biblioteca de Respostas para WhatsApp" loading="lazy">
-          <div class="bonus-item-titulo-novo"><span class="bonus-badge">BÔNUS 7</span>Biblioteca de Respostas para WhatsApp</div>
-          <div class="bonus-item-seta">▾</div>
-        </div>
-        <div class="bonus-item-corpo"><p>Modelos de mensagens para responder dúvidas, pedidos de preço e contatos que ficaram sem resposta. Você pode adaptar os textos ao seu jeito de atender.</p></div>
-      </div>
+    <h2 class="secao-titulo">🎁 6 Bônus <span class="bonus-exclusivos">Exclusivos</span> Para Quem Comprar Hoje</h2>
+    <p class="secao-sub" style="max-width:640px">Ferramentas que normalmente custariam R$366 — hoje você recebe de graça</p>
+    <div class="bonus-grid-cards">
+      <article class="bonus-card-html">
+        <div class="num">1</div>
+        <h3>Painel de Gestão Inteligente</h3>
+        <div class="precos"><span class="de">R$67</span><span class="gratis">GRÁTIS</span></div>
+      </article>
+      <article class="bonus-card-html">
+        <div class="num">2</div>
+        <h3>Método Post que Atrai Clientes</h3>
+        <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
+      </article>
+      <article class="bonus-card-html">
+        <div class="num">3</div>
+        <h3>Fórmula Instagram que Vende</h3>
+        <div class="precos"><span class="de">R$97</span><span class="gratis">GRÁTIS</span></div>
+      </article>
+      <article class="bonus-card-html">
+        <div class="num">4</div>
+        <h3>Protocolo de Atendimento que Fecha Vendas</h3>
+        <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
+      </article>
+      <article class="bonus-card-html">
+        <div class="num">5</div>
+        <h3>Biblioteca de Respostas Prontas para WhatsApp</h3>
+        <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
+      </article>
+      <article class="bonus-card-html">
+        <div class="num">6</div>
+        <h3>Sistema de Controle de Clientes</h3>
+        <div class="precos"><span class="de">R$97</span><span class="gratis">GRÁTIS</span></div>
+      </article>
     </div>
-    <div class="bonus-lista-cta"><a href="#planos" class="btn-cta">QUERO OS VÍDEOS E OS 7 BÔNUS</a></div>
   </div>
 </section>
 

@@ -87,16 +87,18 @@ a{text-decoration:none;color:inherit}
 .bonus-grid img{border-radius:10px;border:1px solid var(--borda);width:100%;transition:transform 0.2s,box-shadow 0.2s}
 .bonus-grid img:hover{transform:scale(1.03);box-shadow:0 4px 16px rgba(0,0,0,0.16)}
 
-.bonus-exclusivos{color:#2563EB}
-.bonus-grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.secao-bonus{background:#0B1020;border-top-color:transparent}
+.secao-bonus .secao-titulo{color:#fff}
+.secao-bonus .secao-sub{color:#9CA3AF}
+.bonus-exclusivos{color:#3B82F6}
+.bonus-grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:540px){.bonus-grid-cards{grid-template-columns:1fr;gap:16px}}
-.bonus-card-html{background:#fff;border:3px solid #fff;border-radius:16px;box-shadow:0 8px 28px rgba(17,24,39,0.08);padding:24px 16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:relative;overflow:hidden;min-height:100%;box-sizing:border-box}
-.bonus-card-html::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--cor-primaria)}
-.bonus-card-html .num{width:36px;height:36px;border-radius:50%;background:var(--cor-primaria);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px}
-.bonus-card-html h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;line-height:1.3;color:var(--preto);margin:0;flex:1}
-.bonus-card-html .precos{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.bonus-card-html .de{font-size:15px;font-weight:600;color:var(--cinza-texto);text-decoration:line-through;text-decoration-thickness:2px}
-.bonus-card-html .gratis{display:inline-block;background:var(--cor-brilho);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:12px;letter-spacing:0.6px;padding:5px 12px;border-radius:999px}
+.bonus-card-html{background:#fff;border:3px solid #fff;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.35);padding:22px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:relative;overflow:hidden;min-height:100%;box-sizing:border-box}
+.bonus-card-html .num{font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;letter-spacing:1.2px;color:#0B1020;flex-shrink:0}
+.bonus-card-html h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:16px;line-height:1.25;color:#0B1020;margin:0;flex:1}
+.bonus-card-html .precos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin-top:auto}
+.bonus-card-html .de{font-size:15px;font-weight:700;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:2px}
+.bonus-card-html .gratis{display:inline-block;background:transparent;color:#E89A14;font-family:'Montserrat',sans-serif;font-weight:900;font-size:22px;letter-spacing:0.4px;padding:0;border-radius:0;line-height:1.1}
 .depo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:40px}
 @media(max-width:640px){.depo-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;padding-bottom:12px;margin-bottom:32px;grid-template-columns:unset}.depo-grid img{flex:0 0 75vw;width:75vw;scroll-snap-align:center;border-radius:10px}}
 .depo-grid img{border-radius:10px;border:1px solid var(--borda);width:100%}
@@ -191,7 +193,7 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
   <div class="contador-grid">
     <div class="contador-item"><div class="contador-numero">35</div><div class="contador-descricao">Vídeos prontos no pacote</div></div>
     <div class="contador-item"><div class="contador-numero">10x</div><div class="contador-descricao">Mais vendas nas redes sociais</div></div>
-    <div class="contador-item"><div class="contador-numero">+7</div><div class="contador-descricao">Bônus exclusivos grátis</div></div>
+    <div class="contador-item"><div class="contador-numero">+6</div><div class="contador-descricao">Bônus exclusivos grátis</div></div>
   </div>
 </div>
 
@@ -213,7 +215,7 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
     <p class="secao-sub">Tudo criado para atrair clientes e mostrar a qualidade do seu trabalho todos os dias</p>
     <ul class="lista-itens">
       <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎥 35 Vídeos de Objetos Falantes para Empresas de Vistoria Veicular</li>
-      <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>+7 Bônus totalmente grátis</li>
+      <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>+6 Bônus totalmente grátis</li>
       <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>📋 Laudo de transferência reclamando que o carro vai ser vendido sem ele</li>
       <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🔍 Vistoria cautelar se explicando por que o comprador precisa checar o veículo antes de fechar o negócio</li>
       <li><span class="check-icon"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🚗 Carro no elevador se gabando de que a vistoria completa sai no mesmo dia</li>
@@ -280,38 +282,38 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
   </div>
 </section>
 
-<section class="secao bg-cinza">
+<section class="secao secao-bonus">
   <div class="container">
     <h2 class="secao-titulo">🎁 6 Bônus <span class="bonus-exclusivos">Exclusivos</span> Para Quem Comprar Hoje</h2>
     <p class="secao-sub" style="max-width:640px">Ferramentas que normalmente custariam R$366 — hoje você recebe de graça</p>
     <div class="bonus-grid-cards">
       <article class="bonus-card-html">
-        <div class="num">1</div>
+        <div class="num">BÔNUS 1</div>
         <h3>Painel de Gestão Inteligente</h3>
         <div class="precos"><span class="de">R$67</span><span class="gratis">GRÁTIS</span></div>
       </article>
       <article class="bonus-card-html">
-        <div class="num">2</div>
+        <div class="num">BÔNUS 2</div>
         <h3>Método Post que Atrai Clientes</h3>
         <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
       </article>
       <article class="bonus-card-html">
-        <div class="num">3</div>
+        <div class="num">BÔNUS 3</div>
         <h3>Fórmula Instagram que Vende</h3>
         <div class="precos"><span class="de">R$97</span><span class="gratis">GRÁTIS</span></div>
       </article>
       <article class="bonus-card-html">
-        <div class="num">4</div>
+        <div class="num">BÔNUS 4</div>
         <h3>Protocolo de Atendimento que Fecha Vendas</h3>
         <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
       </article>
       <article class="bonus-card-html">
-        <div class="num">5</div>
+        <div class="num">BÔNUS 5</div>
         <h3>Biblioteca de Respostas Prontas para WhatsApp</h3>
         <div class="precos"><span class="de">R$47</span><span class="gratis">GRÁTIS</span></div>
       </article>
       <article class="bonus-card-html">
-        <div class="num">6</div>
+        <div class="num">BÔNUS 6</div>
         <h3>Sistema de Controle de Clientes</h3>
         <div class="precos"><span class="de">R$97</span><span class="gratis">GRÁTIS</span></div>
       </article>
@@ -356,13 +358,12 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
           <li style="font-weight:800;color:var(--cor-primaria)"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>✅ Tudo do Plano Básico e muito mais</li>
           <li><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎥 35 Vídeos de Objetos Falantes para Empresas de Vistoria Veicular</li>
           <li><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Destaques para Bio no Instagram</li>
-                    <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 1: Calculadora de Preços e Lucro</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 2: Controle de Clientes e Retornos</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 3: Gerador de Orçamentos</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 4: Método Post que Atrai Clientes</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 5: Fórmula Instagram que Vende</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 6: Protocolo de Atendimento</li>
-          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 7: Biblioteca de Respostas para WhatsApp</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 1: Painel de Gestão Inteligente</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 2: Método Post que Atrai Clientes</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 3: Fórmula Instagram que Vende</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 4: Protocolo de Atendimento que Fecha Vendas</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 5: Biblioteca de Respostas Prontas para WhatsApp</li>
+          <li class="bonus-item"><span class="p-check"><svg viewBox="0 0 10 8" fill="none"><path d="M1 3.5L3.5 6.5L9 1" stroke="var(--cor-brilho)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>🎁 Bônus 6: Sistema de Controle de Clientes</li>
         </ul>
         <div class="plano-preco-box"><p class="plano-de">Pagamento único • Sem mensalidade</p><p class="plano-valor">R$27,90</p><p class="plano-tipo">Acesso imediato após a confirmação</p></div>
         <a href="#" data-checkout="full27" class="btn-cta" style="max-width:100%;">SIM! QUERO MEU PACOTE AGORA!</a>
@@ -446,7 +447,7 @@ function toggleBonusNovo(el){
     <p class="xp-sub">Você escolheu o Plano Básico de R$10. Faça o upgrade agora e leve o <strong>Pacote Completo</strong> (de R$27,90) por só <strong>R$19,90</strong>:</p>
     <ul class="xp-list">
       <li><b>🎥</b>35 Vídeos para Empresas de Vistoria Veicular<em>Incluso</em></li>
-      <li><b>🎁</b>+7 Bônus exclusivos<em>Grátis</em></li>
+      <li><b>🎁</b>+6 Bônus exclusivos<em>Grátis</em></li>
       <li><b>📲</b>Destaques para Bio no Instagram<em>Incluso</em></li>
     </ul>
     <a href="#" data-checkout="full19" class="xp-cta" id="of-yes">✅ SIM! QUERO O PACOTE COMPLETO POR R$19,90</a>
@@ -467,6 +468,8 @@ function toggleBonusNovo(el){
 .xp-tt{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;font-size:clamp(22px,6vw,27px);line-height:1.15;margin:0 0 8px;color:#111827}
 .xp-sub{font-size:14.5px;line-height:1.45;color:#6B7280;margin:0 0 16px}
 .xp-list{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:8px}
+.xp-list-bonus{gap:6px}
+.xp-list-bonus li{padding:8px 12px;font-size:13px}
 .xp-list li{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--cor-primaria);border-radius:12px;background:var(--cor-primaria-clara);font-weight:700;font-size:14.5px;color:#111827}
 .xp-list b{font-size:22px;line-height:1}
 .xp-list em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--cor-primaria);white-space:nowrap}
@@ -483,14 +486,17 @@ function toggleBonusNovo(el){
   <div class="xp-box">
     <button type="button" class="xp-x" id="xp-x" aria-label="Fechar">&times;</button>
     <span class="xp-tag">🎁 Presente antes de você ir</span>
-    <h2 class="xp-tt" id="xp-tt">Espere! Leve mais 3 bônus de presente</h2>
+    <h2 class="xp-tt" id="xp-tt">Espere! Leve os 6 bônus exclusivos</h2>
     <p class="xp-sub">Garanta o <strong>Pacote Completo</strong> agora e receba também, sem pagar nada a mais:</p>
-    <ul class="xp-list">
-      <li><b>🧮</b>Calculadora de Preços e Lucro<em>Grátis</em></li>
-      <li><b>👥</b>Controle de Clientes e Retornos<em>Grátis</em></li>
-      <li><b>📄</b>Gerador de Orçamentos<em>Grátis</em></li>
+    <ul class="xp-list xp-list-bonus">
+      <li><b>📊</b>Painel de Gestão Inteligente<em>Grátis</em></li>
+      <li><b>📱</b>Método Post que Atrai Clientes<em>Grátis</em></li>
+      <li><b>📸</b>Fórmula Instagram que Vende<em>Grátis</em></li>
+      <li><b>🤝</b>Protocolo de Atendimento que Fecha Vendas<em>Grátis</em></li>
+      <li><b>💬</b>Biblioteca de Respostas Prontas para WhatsApp<em>Grátis</em></li>
+      <li><b>👥</b>Sistema de Controle de Clientes<em>Grátis</em></li>
     </ul>
-    <a href="#" data-checkout="full27" class="xp-cta" id="xp-cta">SIM! QUERO O PACOTE COMPLETO + OS 3 BÔNUS</a>
+    <a href="#" data-checkout="full27" class="xp-cta" id="xp-cta">SIM! QUERO O PACOTE COMPLETO + OS 6 BÔNUS</a>
     <button type="button" class="xp-no" id="xp-no">Não, obrigado</button>
     <p class="xp-safe">✅ Compra 100% segura &nbsp;•&nbsp; 7 dias de garantia</p>
   </div>

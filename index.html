@@ -66,7 +66,7 @@ a{text-decoration:none;color:inherit}
 @media(max-width:640px){.phone-video-grid{grid-template-columns:1fr;gap:18px}.phone-card{width:min(240px,85vw)}.video-host iframe{pointer-events:none}.video-host.tynk-host iframe{pointer-events:auto}}
 
 .modelos-mais-titulo{margin-top:36px;margin-bottom:18px}
-.modelos-carousel{overflow:hidden;width:100%;margin:0 auto}
+.modelos-carousel{overflow:hidden;width:100%;margin:0 auto;touch-action:pan-y}
 .modelos-carousel-track{display:flex;gap:12px;will-change:transform;transition:transform .6s ease}
 .modelos-carousel-track.is-resetting{transition:none}
 .modelos-carousel-slide{flex:0 0 180px;aspect-ratio:9/16;box-sizing:border-box}
@@ -417,53 +417,73 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
 function ativarVideo(el){const frame=el.closest('.phone-frame');const media=frame.querySelector('video,iframe');if(media.tagName==='VIDEO'){media.muted=false;media.play();}else{media.style.pointerEvents='auto';}el.style.display='none';}
 
 (function(){
-  var root=document.getElementById('modelos-carousel');
-  if(!root) return;
-  var track=root.querySelector('.modelos-carousel-track');
-  var TOTAL=7;
-  var index=0, timer=null, moving=false, paused=false, wrapTimer=null;
-  function unit(){
-    var slide=track.querySelector('.modelos-carousel-slide');
-    if(!slide) return 0;
-    var styles=getComputedStyle(track);
-    var gap=parseFloat(styles.columnGap||styles.gap)||0;
-    return slide.getBoundingClientRect().width+gap;
+  function initModelosCarousel(){
+    var root=document.getElementById('modelos-carousel');
+    if(!root) return;
+    var track=root.querySelector('.modelos-carousel-track');
+    if(!track) return;
+    var TOTAL=7;
+    var index=0, timer=null, touching=false, resumeTimer=null, wrapTimer=null;
+    function unit(){
+      var slide=track.querySelector('.modelos-carousel-slide');
+      if(!slide) return 0;
+      var gap=parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap)||0;
+      return slide.getBoundingClientRect().width+gap;
+    }
+    function setX(i,instant){
+      var u=unit();
+      if(!u) return;
+      index=i;
+      if(instant) track.style.transition='none';
+      else track.style.transition='transform 0.6s ease';
+      track.style.transform='translateX('+(-index*u)+'px)';
+      if(instant){
+        void track.offsetWidth;
+        track.style.transition='transform 0.6s ease';
+      }
+    }
+    function wrapIfNeeded(){
+      if(index>=TOTAL) setX(index-TOTAL,true);
+    }
+    track.addEventListener('transitionend',function(e){
+      if(e.target!==track) return;
+      if(wrapTimer){clearTimeout(wrapTimer);wrapTimer=null;}
+      wrapIfNeeded();
+    });
+    function next(){
+      if(touching) return;
+      var u=unit();
+      if(!u) return;
+      setX(index+1,false);
+      if(wrapTimer) clearTimeout(wrapTimer);
+      wrapTimer=setTimeout(wrapIfNeeded,800);
+    }
+    function start(){
+      stop();
+      timer=setInterval(next,2000);
+    }
+    function stop(){
+      if(timer){clearInterval(timer);timer=null;}
+    }
+    function scheduleResume(){
+      touching=false;
+      if(resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(function(){ resumeTimer=null; start(); },3000);
+    }
+    root.addEventListener('touchstart',function(){
+      touching=true;
+      stop();
+      if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}
+    },{passive:true});
+    root.addEventListener('touchend',scheduleResume,{passive:true});
+    root.addEventListener('touchcancel',scheduleResume,{passive:true});
+    window.addEventListener('resize',function(){ setX(index,true); });
+    track.style.transition='transform 0.6s ease';
+    setX(0,true);
+    start();
   }
-  function setX(i,instant){
-    index=i;
-    if(instant) track.classList.add('is-resetting');
-    track.style.transform='translate3d('+(-index*unit())+'px,0,0)';
-    if(instant){ void track.offsetWidth; track.classList.remove('is-resetting'); }
-  }
-  function finishMove(){
-    moving=false;
-    if(index>=TOTAL) setX(index-TOTAL,true);
-  }
-  track.addEventListener('transitionend',function(e){
-    if(e.target!==track||e.propertyName!=='transform') return;
-    if(wrapTimer){clearTimeout(wrapTimer);wrapTimer=null;}
-    finishMove();
-  });
-  function next(){
-    if(paused||moving) return;
-    moving=true;
-    setX(index+1,false);
-    if(wrapTimer) clearTimeout(wrapTimer);
-    wrapTimer=setTimeout(finishMove,700);
-  }
-  function start(){ stop(); timer=setInterval(next,2500); }
-  function stop(){ if(timer){clearInterval(timer);timer=null;} }
-  root.addEventListener('mouseenter',function(){paused=true;stop();});
-  root.addEventListener('mouseleave',function(){paused=false;start();});
-  root.addEventListener('touchstart',function(){paused=true;stop();},{passive:true});
-  root.addEventListener('touchend',function(){paused=false;start();},{passive:true});
-  root.addEventListener('touchcancel',function(){paused=false;start();},{passive:true});
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){paused=true;stop();} else {paused=false;start();}
-  });
-  window.addEventListener('resize',function(){setX(index,true);});
-  setX(0,true);
-  start();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initModelosCarousel);
+  else initModelosCarousel();
 })();
 
 function toggleFaq(btn){const item=btn.closest('.faq-item');const aberto=item.classList.contains('aberto');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('aberto'));if(!aberto)item.classList.add('aberto');}

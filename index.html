@@ -183,6 +183,13 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
 .bonus-item-corpo p{padding:0 20px 18px 133px;font-size:13.5px;color:var(--cinza-texto);line-height:1.6}
 @media(max-width:540px){.bonus-item-corpo p{padding:0 20px 18px 20px}}
 .bonus-lista-cta{text-align:center;margin-top:32px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:9000;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.wa-float.wa-show{opacity:1;transform:none;pointer-events:auto}
+.wa-float:hover{filter:brightness(1.07)}
+.wa-bubble{position:fixed;right:86px;bottom:34px;z-index:8999;background:#fff;color:#111827;font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;transform:translateY(10px) scale(.92);pointer-events:none;transition:opacity .35s ease .15s,transform .35s ease .15s;white-space:nowrap}
+.wa-bubble::after{content:'';position:absolute;right:-6px;bottom:16px;width:0;height:0;border-style:solid;border-width:6px 0 6px 8px;border-color:transparent transparent transparent #fff}
+.wa-bubble.wa-show{opacity:1;transform:none}
+@media(max-width:540px){.wa-float{right:14px;bottom:14px;width:52px;height:52px}.wa-bubble{right:72px;bottom:28px;font-size:12px;padding:7px 13px}}
 </style>
 </head>
 <body>
@@ -646,6 +653,28 @@ function toggleBonusNovo(el){
 })();
 </script>
 <!-- EXIT-POPUP:END -->
+<a id="wa-float" class="wa-float" href="https://wa.me/5535991007175?text=Ol%C3%A1!%20Vim%20do%20site%20de%20Objetos%20Falantes%20para%20Empresas%20de%20Vistoria%20Veicular%20e%20quero%20saber%20mais%20sobre%20o%20Pacote%20Completo." target="_blank" rel="noopener" aria-label="Fale no WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16.04 3.2c-7.1 0-12.86 5.76-12.86 12.86 0 2.27.6 4.48 1.73 6.43L3.2 28.8l6.5-1.7a12.8 12.8 0 0 0 6.34 1.68h.01c7.1 0 12.86-5.76 12.86-12.86 0-3.44-1.34-6.67-3.77-9.1a12.78 12.78 0 0 0-9.1-3.78zm0 23.54h-.01a10.7 10.7 0 0 1-5.46-1.49l-.39-.23-3.86 1.01 1.03-3.76-.25-.39a10.68 10.68 0 0 1-1.64-5.7c0-5.9 4.8-10.7 10.7-10.7 2.86 0 5.54 1.11 7.56 3.14a10.62 10.62 0 0 1 3.13 7.57c0 5.9-4.8 10.7-10.7 10.7zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55-.19-.01-.4-.01-.62-.01-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.11 1.32 3.33.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.47.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
+</a>
+<div id="wa-bubble" class="wa-bubble">Dúvidas!</div>
+<script>
+(function(){
+  var btn=document.getElementById('wa-float');
+  var bubble=document.getElementById('wa-bubble');
+  if(!btn) return;
+  function onScroll(){
+    var sec=document.querySelector('.planos-grid');
+    if(!sec) return;
+    if(sec.getBoundingClientRect().bottom<0){
+      btn.classList.add('wa-show');
+      if(bubble) bubble.classList.add('wa-show');
+      window.removeEventListener('scroll',onScroll);
+    }
+  }
+  window.addEventListener('scroll',onScroll);
+  onScroll();
+})();
+</script>
 <script>
 (function(s,e,n,t,i){s[n]=s[n]||function(){(s[n].q=s[n].q||[]).push(arguments)};
 var js=e.createElement('script');js.async=1;js.src=t+'?tid='+i;

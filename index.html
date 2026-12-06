@@ -73,6 +73,12 @@ a{text-decoration:none;color:inherit}
 .modelos-carousel-slide img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 @keyframes modelos-marquee{from{transform:translateX(0)}to{transform:translateX(var(--modelos-shift,-50%))}}
 @media(prefers-reduced-motion:reduce){.modelos-carousel-track{animation:modelos-marquee var(--modelos-duration,11.69s) linear infinite!important}}
+.whats-carousel{overflow:hidden;width:100%;max-width:320px;margin:0 auto;touch-action:pan-y}
+.whats-carousel-track{display:flex;will-change:transform;animation:whats-marquee var(--whats-duration,20.57s) linear infinite}
+.whats-carousel-slide{flex:0 0 100%;box-sizing:border-box;display:flex;justify-content:center}
+.whats-carousel-slide img{width:100%;height:auto;border-radius:16px;border:1px solid var(--borda);box-shadow:0 6px 18px rgba(0,0,0,.14);display:block}
+@keyframes whats-marquee{from{transform:translateX(0)}to{transform:translateX(var(--whats-shift,-50%))}}
+@media(prefers-reduced-motion:reduce){.whats-carousel-track{animation:whats-marquee var(--whats-duration,20.57s) linear infinite!important}}
 .tap-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:5;cursor:pointer;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;transition:transform .15s}.tap-center:hover{transform:translate(-50%,-50%) scale(1.08)}.tap-center::after{content:'';border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .arv-intro{background:var(--cor-primaria-clara);border:1px solid var(--cor-primaria-media);border-radius:10px;padding:20px 24px;text-align:center}
 .arv-intro p{font-size:clamp(13px,2vw,15px);color:var(--preto);line-height:1.7}
@@ -329,6 +335,23 @@ footer a{color:var(--cor-primaria);text-decoration:underline}
     <div class="phone-card"><div class="phone-frame"><div class="phone-notch"></div><div class="video-host"><video src="depoimento-2.mp4" width="100%" height="100%" style="aspect-ratio:9/16;object-fit:cover;" playsinline preload="metadata" controls controlsList="nodownload nofullscreen noplaybackrate noremoteplayback" disablePictureInPicture oncontextmenu="return false;"></video></div><div class="tap-center" onclick="ativarVideo(this)"></div></div></div>
     <div class="phone-card"><div class="phone-frame"><div class="phone-notch"></div><div class="video-host"><video src="depoimento-3.mp4" width="100%" height="100%" style="aspect-ratio:9/16;object-fit:cover;" playsinline preload="metadata" controls controlsList="nodownload nofullscreen noplaybackrate noremoteplayback" disablePictureInPicture oncontextmenu="return false;"></video></div><div class="tap-center" onclick="ativarVideo(this)"></div></div></div>
     </div></section>
+    <h2 class="secao-titulo modelos-mais-titulo">Clientes <span class="destaque">Contando no WhatsApp</span></h2>
+    <div class="whats-carousel" id="whats-carousel" aria-label="Depoimentos de clientes no WhatsApp">
+      <div class="whats-carousel-track">
+      <div class="whats-carousel-slide"><img src="depo_whats_1.webp" alt="Cliente contando que vai postar o vídeo da lanterna falante no Reels da empresa" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_2.webp" alt="Cliente contando que vai postar o vídeo da câmera de inspeção no Instagram" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_3.webp" alt="Cliente contando que vai postar os vídeos do farol e do cinto no perfil" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_4.webp" alt="Cliente contando que vai postar o vídeo do celular falante no Reels da empresa" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_5.webp" alt="Cliente contando que vai postar os vídeos da placa e do triângulo" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_6.webp" alt="Cliente contando que vai postar o vídeo do pneu falante nos Stories da empresa" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_1.webp" alt="Cliente contando que vai postar o vídeo da lanterna falante no Reels da empresa" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_2.webp" alt="Cliente contando que vai postar o vídeo da câmera de inspeção no Instagram" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_3.webp" alt="Cliente contando que vai postar os vídeos do farol e do cinto no perfil" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_4.webp" alt="Cliente contando que vai postar o vídeo do celular falante no Reels da empresa" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_5.webp" alt="Cliente contando que vai postar os vídeos da placa e do triângulo" loading="lazy"></div>
+      <div class="whats-carousel-slide"><img src="depo_whats_6.webp" alt="Cliente contando que vai postar o vídeo do pneu falante nos Stories da empresa" loading="lazy"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -453,6 +476,45 @@ function ativarVideo(el){const frame=el.closest('.phone-frame');const media=fram
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initModelosCarousel);
   else initModelosCarousel();
+})();
+
+(function(){
+  function initWhatsCarousel(){
+    var root=document.getElementById('whats-carousel');
+    if(!root) return;
+    var track=root.querySelector('.whats-carousel-track');
+    if(!track) return;
+    var SPEED=70;
+    var lastHalf=0, resizeTimer=null;
+    function measure(){
+      var slides=track.querySelectorAll('.whats-carousel-slide');
+      var half=slides.length/2;
+      if(slides.length<2 || half!==Math.floor(half)) return 0;
+      return slides[half].getBoundingClientRect().left-slides[0].getBoundingClientRect().left;
+    }
+    function apply(force){
+      var half=measure();
+      if(half<=0) return;
+      if(!force && Math.abs(half-lastHalf)<0.5) return;
+      lastHalf=half;
+      var dur=half/SPEED;
+      track.style.setProperty('--whats-shift','-'+half+'px');
+      track.style.setProperty('--whats-duration',dur+'s');
+      track.style.animation='none';
+      void track.offsetWidth;
+      track.style.animation='whats-marquee '+dur+'s linear infinite';
+    }
+    apply(true);
+    window.addEventListener('resize',function(){
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(function(){ apply(false); },150);
+    });
+    track.querySelectorAll('img').forEach(function(img){
+      if(!img.complete) img.addEventListener('load',function(){ apply(false); });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initWhatsCarousel);
+  else initWhatsCarousel();
 })();
 
 function toggleFaq(btn){const item=btn.closest('.faq-item');const aberto=item.classList.contains('aberto');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('aberto'));if(!aberto)item.classList.add('aberto');}
